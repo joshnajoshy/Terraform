@@ -36,9 +36,9 @@ Terraform maintains a state file that tracks the infrastructure’s current stat
 2. Then need to add "terraform.exe" file to PATH folder
 3. Can test that terraform has installed by running "terraform --version" in GitBash and should give message Terraform v1.14.0 (or whatever version you have installed)
 
-## Creating an EC2 instance on terraform
+# Creating an EC2 instance on terraform
 
-## first need to set up access key to allow access to aws account:
+## First need to set up access key to allow access to aws account:
 1. Need to have access keys set up for aws in order to link your account with terraform to use aws services with terraform
 2. First need to go into the .aws folder or create one if you dont have one for windows go to you folders, this pc, OS(c:), users, your name, .aws
 3. the .aws folder may be hidden. If it is the go to view, show, hidden items. Make sure the hidden items is ticked. 
@@ -172,8 +172,8 @@ variable "instance_type" {
 
 6. then within your main.tf file use `var.instance_type` to access the variable data in your main file.
 7. if using tfvars variables to change the data then need to use commands `terraform plan -var-file="db_instance.tfvars"` and `terraform apply -var-file="db_instance.tfvars"` to run it with the data in that file.
-## this is creating a new instance with the security group created
 ```t
+# this is creating a new instance with the security group created
 resource "aws_instance" "first_instance" {
   ## state your app ami. 
   ami = var.ami_id
@@ -215,8 +215,8 @@ resource "aws_instance" "first_instance" {
   # start app
   pm2 start app.js
 ```
-1. Now can run commands `terraform init`, `terraform plan`, `terraform apply`. 
-2. Check that your instance is running on aws and can see your website with public ip address.
+8. Now can run commands `terraform init`, `terraform plan`, `terraform apply`. 
+9. Check that your instance is running on aws and can see your website with public ip address.
 ![alt text](<Screenshot 2025-11-23 221256.png>)
 
 ## Automating creating a github repository with terraform.
@@ -245,15 +245,15 @@ variable "github_token" {
 2. Create a main.tf file
 3. Input code:
 ```t
-# 1. state the provider
+# 4. state the provider
 provider "aws" {
     region = "eu-west-1"
 }
-# 2. need to create a security group for the app 
+# 5. need to create a security group for the app 
 # below is stating what resource you want to create eg aws_security_group then name of resource on terraform eg basic_app_sg
 resource "aws_security_group" "basic_app_sg" {
-# 3. add security rules
-# below is adding inbound rules so allowing ssh traffic
+# 6. add security rules
+  # below is adding inbound rules so allowing ssh traffic
   ingress {
     description = "SSH"
     from_port   = 22
@@ -261,7 +261,7 @@ resource "aws_security_group" "basic_app_sg" {
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
-# adding inbound rule to allow traffic from the internet so people can see the app
+  # adding inbound rule to allow traffic from the internet so people can see the app
   ingress {
     description = "HTTP"
     from_port   = 80
@@ -269,7 +269,7 @@ resource "aws_security_group" "basic_app_sg" {
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
-# allows outbound traffic
+  # allows outbound traffic
   egress {
     from_port   = 0
     to_port     = 0
@@ -281,7 +281,7 @@ resource "aws_security_group" "basic_app_sg" {
     Name = "tech518-joshna-basic-app-tf-sg"
   }
 }
-# 4. Need to create a security group for the database
+# 7. Need to create a security group for the database
 resource "aws_security_group" "basic_db_sg" {
   ingress {
     description = "SSH"
@@ -290,7 +290,7 @@ resource "aws_security_group" "basic_db_sg" {
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
-# below is allowing connection to mongodb
+  # below is allowing connection to mongodb
   ingress {
     description = "Custom TCP"
     from_port   = 27017
@@ -310,7 +310,7 @@ resource "aws_security_group" "basic_db_sg" {
     Name = "tech518-joshna-basic-app-tf-sg"
   }
 }
-# 5. Create a db instance resource
+# 8. Create a db instance resource
 resource "aws_instance" "db_instance" {
     ami = var.db_ami_id
 
@@ -327,7 +327,7 @@ resource "aws_instance" "db_instance" {
     }
 
 }
-# 6. Create an app instance resource
+# 9. Create an app instance resource
 resource "aws_instance" "app_instance" {
 
   ami = var.app_ami_id
@@ -341,7 +341,7 @@ resource "aws_instance" "app_instance" {
   vpc_security_group_ids = [aws_security_group.basic_app_sg.id]
 
   # aws_security_group.basic_app_sg.id
-# 7. Add user data to connect app to db being created with aws_instance.db_instance.public_ip
+# 10. Add user data to connect app to db being created with aws_instance.db_instance.public_ip
   user_data = <<-EOF
             #!/bin/bash
 
@@ -579,16 +579,16 @@ resource "aws_instance" "basic_instance" {
 
 }
 ```
-# 47. log on to your aws account and check if a db and app instance has been created.
+47. log on to your aws account and check if a db and app instance has been created.
 ![alt text](<Screenshot 2026-01-16 154004.png>)
-# 48. Check both instance are associated with your vpc that you created 
+48. Check both instance are associated with your vpc that you created 
 ![alt text](<Screenshot 2026-01-16 154040.png>)
 ![alt text](<Screenshot 2026-01-16 154059.png>)
-# 49. Check your vpc has been created by navigating to the VPC section on aws
+49. Check your vpc has been created by navigating to the VPC section on aws
 ![alt text](<Screenshot 2026-01-16 154129.png>)
-# 50. Ensure that the resource map on your VPC looks like the image below.
+50. Ensure that the resource map on your VPC looks like the image below.
 ![alt text](<Screenshot 2026-01-16 154158.png>)
-# 51. Finally check that you can see your app and database running on the public ip address
+51. Finally check that you can see your app and database running on the public ip address
 ![alt text](<Screenshot 2026-01-16 154158-1.png>)
 ![alt text](<Screenshot 2026-01-16 154259.png>)
 
